@@ -4,12 +4,12 @@ import com.linkedout.config.DatabaseConnection;
 import com.linkedout.model.Contact;
 import java.sql.*;
 
-public class ContactDAO {
+public class ContactDAO{
     public void addContact(Contact contact){
-        String query = "INSERT INTO contacts (companyId, name, designation, howYouKnow, linkedinUrl) values (?,?,?,?,?)";
+        String query = "INSERT INTO contacts (companyId, name, designation, howYouKnow, linkedinUrl) VALUES (?, ?, ?, ?, ?)";
+
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(query)){
-
             pstmt.setInt(1, contact.getCompanyId());
             pstmt.setString(2, contact.getName());
             pstmt.setString(3, contact.getDesignation());
@@ -18,7 +18,8 @@ public class ContactDAO {
 
             pstmt.executeUpdate();
             System.out.println("Contact added successfully!");
-        } catch(SQLException e){
+        }
+        catch(SQLException e){
             System.out.println("Failed to add contact.");
             e.printStackTrace();
         }

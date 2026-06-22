@@ -16,6 +16,7 @@ end //
 delimiter ;
 
 delimiter //
+
 create trigger afterStageUpdate
 after update on stages
 for each row
@@ -26,9 +27,11 @@ set currentStatus = 'rejected'
 where id = new.applicationId;
 end if;
 end //
+
 delimiter ;
 
 delimiter //
+
 create trigger afterOfferInsert
 after insert on offers
 for each row 
@@ -37,4 +40,5 @@ update applications
 set currentStatus = 'offerReceived'
 where id = applicationId;
 end //
+
 delimiter ;

@@ -2,7 +2,7 @@ package com.linkedout.model;
 
 import java.sql.Date;
 
-public class Offer {
+public class Offer{
     private int id;
     private int applicationId;
     private int ctc;
@@ -11,6 +11,7 @@ public class Offer {
     private String notes;
 
     public Offer(){}
+
     public Offer(int applicationId, int ctc, Date joiningDate, Date deadlineToAccept, String notes){
         this.applicationId = applicationId;
         this.ctc = ctc;

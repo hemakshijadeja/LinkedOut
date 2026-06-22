@@ -5,7 +5,8 @@ public class Referral {
     private int applicationId;
     private int contactId;
 
-    public Referral(){};
+    public Referral(){}
+
     public Referral(int applicationId, int contactId){
         this.applicationId = applicationId;
         this.contactId = contactId;

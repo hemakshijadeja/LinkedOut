@@ -6,10 +6,10 @@ import java.sql.*;
 
 public class RoleDAO {
     public void addRole(Role role){
-        String query = "INSERT INTO roles (companyId, jobTitle, roleType, workMode, ctcMin, ctcMax) values (?,?,?,?,?,?)";
+        String query = "INSERT INTO roles (companyId, jobTitle, roleType, workMode, ctcMin, ctcMax) values (?, ?, ?, ?, ?, ?)";
+
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(query)){
-
             pstmt.setInt(1, role.getCompanyId());
             pstmt.setString(2, role.getJobTitle());
             pstmt.setString(3, role.getRoleType().name());
@@ -19,8 +19,8 @@ public class RoleDAO {
 
             pstmt.executeUpdate();
             System.out.println("Role added successfully!");
-
-        } catch (SQLException e){
+        }
+        catch(SQLException e){
             System.out.println("Failed to add role.");
             e.printStackTrace();
         }

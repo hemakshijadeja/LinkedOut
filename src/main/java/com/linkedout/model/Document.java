@@ -1,12 +1,13 @@
 package com.linkedout.model;
 
-public class Document {
+public class Document{
     private int id;
     private int applicationId;
     private String resumeVersion;
     private String coverLetter;
 
     public Document(){}
+
     public Document(int applicationId, String resumeVersion, String coverLetter){
         this.applicationId = applicationId;
         this.resumeVersion = resumeVersion;

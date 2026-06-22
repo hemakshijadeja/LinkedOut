@@ -3,8 +3,8 @@ package com.linkedout.model;
 import java.sql.Date;
 
 public class Application {
-    public enum Source {LinkedIn, referral, campus, direct, other}
-    public enum CurrentStatus {applied, inProgress, rejected, offerReceived, withdrawn}
+    public enum Source{LinkedIn, referral, campus, direct, other}
+    public enum CurrentStatus{applied, inProgress, rejected, offerReceived, withdrawn}
 
     private int id;
     private int roleId;
@@ -13,17 +13,19 @@ public class Application {
     private CurrentStatus currentStatus;
 
     public Application(){}
-    public Application(int roleId, Date dateApplied, Source source){
-        this.roleId = roleId;
-        this.dateApplied = dateApplied;
-        this.source = source;
-        this.currentStatus = CurrentStatus.applied;
-    }
+
     public Application(int roleId, Date dateApplied, Source source, CurrentStatus currentStatus){
         this.roleId = roleId;
         this.dateApplied = dateApplied;
         this.source = source;
         this.currentStatus = currentStatus;
+    }
+
+    public Application(int roleId, Date dateApplied, Source source){
+        this.roleId = roleId;
+        this.dateApplied = dateApplied;
+        this.source = source;
+        this.currentStatus = CurrentStatus.applied;
     }
 
     public int getId() {

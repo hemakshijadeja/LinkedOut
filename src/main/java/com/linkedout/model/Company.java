@@ -10,7 +10,9 @@ public class Company {
     private String website;
     private String notes;
     private Timestamp createdAt;
+
     public Company(){}
+
     public Company(String name, String industry, String location, String website, String notes){
         this.name = name;
         this.industry = industry;
@@ -47,9 +49,7 @@ public class Company {
         return createdAt;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+    public void setId(int id){ this.id = id; }
 
     public void setName(String name) {
         this.name = name;

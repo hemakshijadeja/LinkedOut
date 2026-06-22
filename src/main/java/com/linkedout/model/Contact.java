@@ -1,6 +1,6 @@
 package com.linkedout.model;
 
-public class Contact {
+public class Contact{
     private int id;
     private int companyId;
     private String name;
@@ -9,6 +9,7 @@ public class Contact {
     private String linkedinUrl;
 
     public Contact(){}
+
     public Contact(int companyId, String name, String designation, String howYouKnow, String linkedinUrl){
         this.companyId = companyId;
         this.name = name;

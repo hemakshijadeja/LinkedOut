@@ -3,8 +3,8 @@ package com.linkedout.model;
 import java.sql.Date;
 
 public class Stage {
-    public enum Type {OA, technical, HR, managerial}
-    public enum Outcome {cleared, rejected, pending}
+    public enum Type{OA, technical, HR, managerial}
+    public enum Outcome{cleared, rejected, pending}
 
     private int id;
     private int applicationId;
@@ -14,18 +14,19 @@ public class Stage {
     private String feedbackNotes;
 
     public Stage(){}
-    public Stage(int applicationId, Type type, Date scheduledDate, String feedbackNotes) {
-        this.applicationId = applicationId;
-        this.type = type;
-        this.scheduledDate = scheduledDate;
-        this.outcome = Outcome.pending;
-        this.feedbackNotes = feedbackNotes;
-    }
-    public Stage(int applicationId, Type type, Date scheduledDate, Outcome outcome, String feedbackNotes) {
+
+    public Stage(int applicationId, Type type, Date scheduledDate, Outcome outcome, String feedbackNotes){
         this.applicationId = applicationId;
         this.type = type;
         this.scheduledDate = scheduledDate;
         this.outcome = outcome;
+        this.feedbackNotes = feedbackNotes;
+    }
+    public Stage(int applicationId, Type type, Date scheduledDate, String feedbackNotes){
+        this.applicationId = applicationId;
+        this.type = type;
+        this.scheduledDate = scheduledDate;
+        this.outcome = Outcome.pending;
         this.feedbackNotes = feedbackNotes;
     }
 

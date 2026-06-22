@@ -5,7 +5,7 @@ industry varchar(100),
 location varchar(100),
 website varchar(255),
 notes text,
-createdAt timestamp default current_timestamp
+created_at timestamp default current_timestamp
 );
 
 create table roles(
@@ -37,7 +37,7 @@ type enum('OA','technical','HR','managerial'),
 scheduledDate date,
 outcome enum('cleared','rejected','pending') default 'pending',
 feedbackNotes text,
-constraint fkStageApp foreign key (applicationId) references applications(id) on delete cascade
+constraint fkStageApp foreign key (applicationId) references application(id) on delete cascade
 );
 
 create table contacts(
@@ -84,3 +84,9 @@ resumeVersion varchar(50),
 coverLetter text,
 constraint fkDocApp foreign key (applicationId) references applications(id) on delete cascade
 );
+
+
+
+
+
+
