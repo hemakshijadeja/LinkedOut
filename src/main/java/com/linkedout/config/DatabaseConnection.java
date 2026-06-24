@@ -1,28 +1,29 @@
 package com.linkedout.config;
 
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/linkedout";
-    private static final String USER = "root";
-    private static final String PASSWORD = "hemy27";
-
-    private static Connection connection = null;
-
+    private static final HikariDataSource datasource;
+    static{
+        HikariConfig config = new HikariConfig();
+        config.setJdbcUrl("jdbc:mysql://localhost:3306/linkedout");
+        config.setUsername("root");
+        config.setPassword("hemy27");
+        config.setMaximumPoolSize(10);
+        config.setMinimumIdle(2);
+        config.setConnectionTimeout(30000);
+        config.addDataSourceProperty("cachePrepStmts","true");
+        config.addDataSourceProperty("prepStmtCacheSize","250");
+        config.addDataSourceProperty("prepStmtCacheSqlLimit","2048");
+        datasource = new HikariDataSource(config);
+        System.out.println("HikariCP Connection Pool Initialized!");
+    }
     private DatabaseConnection(){}
 
-    public static Connection getConnection(){
-        if(connection == null){
-            try{
-                connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                System.out.println("Database connection successful!");
-            } catch(SQLException e){
-                System.out.println("Database connection failed!");
-                e.printStackTrace();
-            }
-        }
-        return connection;
+    public static Connection getConnection() throws SQLException{
+        return datasource.getConnection();
     }
 }
