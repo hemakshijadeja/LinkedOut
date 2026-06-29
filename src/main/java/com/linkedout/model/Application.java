@@ -1,6 +1,8 @@
 package com.linkedout.model;
 
 import java.sql.Date;
+import java.sql.Time;
+import java.sql.Timestamp;
 
 public class Application {
     public enum Source{LinkedIn, referral, campus, direct, other}
@@ -11,6 +13,7 @@ public class Application {
     private Date dateApplied;
     private Source source;
     private CurrentStatus currentStatus;
+    private Timestamp lastUpdated;
 
     public Application(){}
 
@@ -34,6 +37,10 @@ public class Application {
 
     public int getRoleId() {
         return roleId;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public void setRoleId(int roleId) {
@@ -63,4 +70,5 @@ public class Application {
     public void setCurrentStatus(CurrentStatus currentStatus) {
         this.currentStatus = currentStatus;
     }
+    public void setLastUpdated(Timestamp lastUpdated) {this.lastUpdated = lastUpdated;}
 }

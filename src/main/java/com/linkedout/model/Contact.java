@@ -61,4 +61,6 @@ public class Contact{
     public void setLinkedinUrl(String linkedinUrl) {
         this.linkedinUrl = linkedinUrl;
     }
+
+    public void setId(int id) {this.id = id; }
 }
