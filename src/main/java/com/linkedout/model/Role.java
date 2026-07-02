@@ -74,4 +74,6 @@ public class Role {
     public void setCtcMax(int ctcMax) {
         this.ctcMax = ctcMax;
     }
+
+    public void setId(int id){this.id = id;}
 }

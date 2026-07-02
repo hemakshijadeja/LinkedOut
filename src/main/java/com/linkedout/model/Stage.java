@@ -73,4 +73,6 @@ public class Stage {
     public void setFeedbackNotes(String feedbackNotes) {
         this.feedbackNotes = feedbackNotes;
     }
+
+    public void setId(int id){this.id = id;}
 }
