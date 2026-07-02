@@ -2,9 +2,6 @@ package com.linkedout.dao;
 
 import com.linkedout.config.DatabaseConnection;
 import com.linkedout.model.Application;
-import com.sun.scenario.effect.impl.prism.PrReflectionPeer;
-
-import javax.imageio.plugins.jpeg.JPEGImageReadParam;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
